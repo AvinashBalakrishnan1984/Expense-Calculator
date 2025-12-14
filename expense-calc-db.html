@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Calculator with Database</title>
+    <link rel="stylesheet" href="expense-calc.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Expense Calculator</h1>
+        
+        <div class="input-section">
+            <div class="form-group">
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01">
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category">
+                    <option value="">Select Category</option>
+                    <option value="Food">🍔 Food</option>
+                    <option value="Transport">🚗 Transport</option>
+                    <option value="Entertainment">🎬 Entertainment</option>
+                    <option value="Utilities">💡 Utilities</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Health">🏥 Health</option>
+                    <option value="Other">📌 Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <input type="text" id="description" placeholder="Enter description">
+            </div>
+            
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date">
+            </div>
+            
+            <div class="button-group">
+                <button id="addBtn" class="btn btn-add">Add Expense</button>
+                <button id="cancelEditBtn" class="btn btn-cancel" style="display:none;margin-left:8px;">✖ Cancel</button>
+                <button id="clearFormBtn" class="btn btn-clear">Clear Form</button>
+            </div>
+        </div>
+
+        <!-- Filter & View Toggle Section -->
+        <div class="filter-section">
+            <div>
+                <label for="filterCategory">Filter by Category:</label>
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                    <option value="Food">🍔 Food</option>
+                    <option value="Transport">🚗 Transport</option>
+                    <option value="Entertainment">🎬 Entertainment</option>
+                    <option value="Utilities">💡 Utilities</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Health">🏥 Health</option>
+                    <option value="Other">📌 Other</option>
+                </select>
+            </div>
+            <div class="period-picker">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate">
+                <label for="endDate" style="margin-left:8px">End Date:</label>
+                <input type="date" id="endDate">
+                <button id="applyPeriodBtn" class="btn btn-clear" style="margin-left:8px;">Apply</button>
+                <button id="clearPeriodBtn" class="btn btn-clear" style="margin-left:8px;">Clear Period</button>
+                <span id="appliedPeriodBadge" class="period-badge" style="display:none;margin-left:12px">Applied: <span id="appliedRange"></span> <button id="badgeClearBtn" class="clear-icon" title="Clear period">✕</button></span>
+            </div>
+            <div class="view-toggle">
+                <button id="viewWeekly" class="view-btn active">📅 Weekly</button>
+                <button id="viewMonthly" class="view-btn">📊 Monthly</button>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <div class="summary-card">
+                <h3>Total Expenses</h3>
+                <p id="totalExpenses" class="amount">₹ 0.00</p>
+            </div>
+            <div class="summary-card">
+                <h3>Number of Expenses</h3>
+                <p id="expenseCount" class="amount">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Average Expense</h3>
+                <p id="averageExpense" class="amount">₹ 0.00</p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h2>Spending Amount by Category</h2>
+                <canvas id="categoryChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Number of Spends by Category</h2>
+                <canvas id="spendingCountChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Time-based Spending Chart -->
+        <div class="chart-full-width">
+            <h2>Weekly/Monthly Spending Trend</h2>
+            <canvas id="spendingChart" style="max-height: 300px;"></canvas>
+        </div>
+
+        <!-- Expenses List Section -->
+        <div class="expenses-list-section">
+            <div class="list-header">
+                <h2>Recent Expenses</h2>
+                <button id="deleteAllBtn" class="btn btn-delete-all icon-btn" style="display: none;" title="Delete all expenses">🗑️</button>
+            </div>
+            <div id="expensesList" class="expenses-list">
+                <p class="empty-message">No expenses yet. Add one to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="expense-calc-db.js"></script>
+</body>
+</html>
